@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Admission Intake | AuraCare EHR{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-2 animate__animated animate__fadeIn">
+
+    <div class="d-flex justify-content-between align-items-center mb-5 pb-3 border-bottom border-slate-200">
+        <div>
+            <h2 class="fw-bold mb-0" style="color: #0f172a;">🏥 ADMISSION INTAKE DESK</h2>
+            <p class="text-muted small mb-0">EHR Directory Intake Subsystem Gateway Operational</p>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-20 px-3 py-2 fw-bold tracking-wider text-uppercase">
+                👤 {{ role }} Clearance
+            </span>
+            <a href="{{ url_for('main.logout') }}" class="btn btn-sm btn-outline-danger fw-semibold px-3 py-2">
+                🛑 Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="glass-card p-4 shadow-sm bg-white border border-slate-200">
+                
+                <div class="text-center mb-4">
+                    <h4 class="fw-bold mb-1" style="color: #0f172a;">Initialize Patient Registry</h4>
+                    <p class="text-muted small">Submit core parameters directly to the encrypted index node.</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('main.add_patient') }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label small fw-bold text-uppercase tracking-wider" style="color: #475569;">Full Legal Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="e.g. Alice Smith" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="record_type" class="form-label small fw-bold text-uppercase tracking-wider" style="color: #475569;">Record Partition Allocation</label>
+                        <select class="form-select" id="record_type" name="record_type" required>
+                            <option value="Clinical" selected>Clinical Chart Section</option>
+                            <option value="Financial">Financial Billing Profile</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="department" class="form-label small fw-bold text-uppercase tracking-wider" style="color: #475569;">Target Operational Line</label>
+                        <input type="text" class="form-control" id="department" name="department" placeholder="e.g. Cardiology, Out-Patient Desk" required>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary fw-semibold py-2 text-white" style="background: linear-gradient(90deg, #0284c7, #2563eb); border:none;">
+                            Commit Entry to Core Ledger
+                        </button>
+                        <a href="{{ url_for('main.patients') }}" class="btn btn-outline-secondary btn-sm text-secondary">Cancel and Return</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,95 @@
+2026-04-27 15:57:54,257 - INFO - User dr_smith logged in.
+2026-04-27 15:58:23,087 - INFO - User nurse_joy logged in.
+2026-04-27 16:00:11,527 - INFO - User bill_guy logged in.
+2026-04-27 16:00:25,608 - INFO - User admin logged in.
+2026-04-27 16:01:14,750 - INFO - User admin logged in.
+2026-05-23 14:55:58,077 - INFO - User dr_smith logged in.
+2026-05-23 14:56:15,654 - INFO - User nurse_joy logged in.
+2026-05-23 14:56:28,348 - INFO - User bill_guy logged in.
+2026-05-23 14:56:36,783 - INFO - User admin logged in.
+2026-05-23 15:19:11,269 - INFO - User dr_smith logged in.
+2026-05-23 15:19:18,532 - INFO - User dr_smith safely accessed John Doe.
+2026-05-23 15:19:37,613 - INFO - User dr_smith safely accessed Jane Smith.
+2026-05-23 15:19:45,470 - INFO - User dr_smith safely accessed Alice Brown.
+2026-05-23 15:19:53,404 - WARNING - SECURITY ALERT: User 'dr_smith' triggered an alert accessing 'Alice Brown'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 15:19:53,606 - WARNING - SECURITY ALERT: User 'dr_smith' triggered an alert accessing 'Jane Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 15:19:54,869 - WARNING - SECURITY ALERT: User 'dr_smith' triggered an alert accessing 'Jane Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 15:19:55,050 - WARNING - SECURITY ALERT: User 'dr_smith' triggered an alert accessing 'Jane Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 15:19:55,250 - WARNING - SECURITY ALERT: User 'dr_smith' triggered an alert accessing 'Jane Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 15:20:04,075 - WARNING - SECURITY ALERT: User 'dr_smith' triggered an alert accessing 'John Doe'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 15:20:05,033 - WARNING - SECURITY ALERT: User 'dr_smith' triggered an alert accessing 'Jane Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 15:20:05,938 - WARNING - SECURITY ALERT: User 'dr_smith' triggered an alert accessing 'Alice Brown'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 15:20:06,885 - WARNING - SECURITY ALERT: User 'dr_smith' triggered an alert accessing 'Bob Wilson'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 15:20:15,422 - INFO - User admin logged in.
+2026-05-23 15:20:58,537 - INFO - User bill_guy logged in.
+2026-05-23 15:36:22,001 - INFO - User dr_smith successfully authenticated.
+2026-05-23 15:36:50,858 - INFO - User dr_smith safely accessed Bob Wilson.
+2026-05-23 15:56:31,391 - INFO - User kowshik successfully authenticated.
+2026-05-23 15:58:30,274 - INFO - User kowshik successfully authenticated.
+2026-05-23 15:59:41,669 - INFO - User kowshik successfully authenticated.
+2026-05-23 16:00:05,228 - INFO - User kavya successfully authenticated.
+2026-05-23 16:01:00,643 - INFO - User bill_guy successfully authenticated.
+2026-05-23 16:01:13,207 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'John Doe'. Reason: ALERT: RBAC Violation (Billing attempted to view Clinical data)
+2026-05-23 16:01:19,276 - INFO - User bill_guy safely accessed Jane Smith.
+2026-05-23 16:01:22,753 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'John Doe'. Reason: ALERT: RBAC Violation (Billing attempted to view Clinical data)
+2026-05-23 16:01:23,873 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Jane Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 16:01:24,652 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Alice Brown'. Reason: ALERT: RBAC Violation (Billing attempted to view Clinical data)
+2026-05-23 16:01:25,262 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Bob Wilson'. Reason: ALERT: RBAC Violation (Billing attempted to view Clinical data)
+2026-05-23 16:02:19,754 - INFO - User admin successfully authenticated.
+2026-05-23 16:17:31,186 - INFO - Password successfully reset for user 'kowshik'.
+2026-05-23 16:17:43,954 - INFO - User kowshik successfully authenticated.
+2026-05-23 16:34:42,071 - WARNING - SECURITY ALERT: Failed login attempt for username 'kowshik'.
+2026-05-23 16:35:38,568 - WARNING - SECURITY ALERT: Failed login attempt for username 'kowshik'.
+2026-05-23 16:35:47,865 - WARNING - SECURITY ALERT: Failed login attempt for username 'kowshik'.
+2026-05-23 16:35:51,527 - WARNING - SECURITY ALERT: Failed login attempt for username 'kowshik'.
+2026-05-23 16:36:13,420 - INFO - Password successfully reset for user 'kowshik'.
+2026-05-23 16:36:20,841 - INFO - User kowshik successfully authenticated.
+2026-05-23 17:05:26,919 - INFO - User kowshik successfully authenticated.
+2026-05-23 17:05:35,363 - INFO - User kowshik successfully authenticated.
+2026-05-23 17:05:44,878 - INFO - User admin successfully authenticated.
+2026-05-23 17:06:01,554 - INFO - User kavya successfully authenticated.
+2026-05-23 17:06:04,365 - INFO - User kavya safely accessed John Doe.
+2026-05-23 17:06:06,931 - WARNING - SECURITY ALERT: User 'kavya' triggered an alert accessing 'Jane Smith'. Reason: ALERT: RBAC Violation (Nurse attempted to view Financial data)
+2026-05-23 17:06:20,596 - INFO - User admin successfully authenticated.
+2026-05-23 17:06:36,475 - INFO - User bill_guy successfully authenticated.
+2026-05-23 17:06:41,761 - INFO - User bill_guy safely accessed Jane Smith.
+2026-05-23 17:06:55,388 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'John Doe'. Reason: ALERT: RBAC Violation (Billing attempted to view Clinical data)
+2026-05-23 17:07:33,972 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'John Doe'. Reason: ALERT: RBAC Violation (Billing attempted to view Clinical data)
+2026-05-23 17:08:49,119 - INFO - Password successfully reset for user 'kowshik'.
+2026-05-23 17:46:14,905 - INFO - User kowshik successfully authenticated.
+2026-05-23 17:50:17,043 - WARNING - SECURITY ALERT: Failed login attempt for username 'kowshik'.
+2026-05-23 17:50:44,861 - INFO - User kowshik successfully authenticated.
+2026-05-23 17:54:15,012 - INFO - User kowshik successfully authenticated.
+2026-05-23 17:55:02,086 - WARNING - SECURITY ALERT: Failed login attempt for username 'bill_guy'.
+2026-05-23 17:56:28,389 - INFO - User kowshik successfully authenticated.
+2026-05-23 17:56:35,180 - INFO - User kowshik safely accessed John Doe.
+2026-05-23 17:56:37,818 - WARNING - SECURITY ALERT: Failed login attempt for username 'admin'.
+2026-05-23 17:57:03,657 - INFO - User kavya successfully authenticated.
+2026-05-23 17:57:15,050 - INFO - User admin successfully authenticated.
+2026-05-23 17:57:21,788 - INFO - User kavya safely accessed John Doe.
+2026-05-23 17:57:28,589 - INFO - User kavya successfully authenticated.
+2026-05-23 17:57:33,223 - INFO - User kavya safely accessed Bob Wilson.
+2026-05-23 17:57:37,893 - INFO - User kavya safely accessed Alice Brown.
+2026-05-23 17:57:41,699 - WARNING - SECURITY ALERT: User 'kavya' triggered an alert accessing 'John Doe'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 17:57:48,868 - WARNING - SECURITY ALERT: User 'kavya' triggered an alert accessing 'Jane Smith'. Reason: ALERT: RBAC Violation (Nurse attempted to view Financial data)
+2026-05-23 17:58:02,728 - INFO - User admin successfully authenticated.
+2026-05-23 17:59:33,638 - INFO - User bill_guy successfully authenticated.
+2026-05-23 17:59:36,919 - INFO - User bill_guy safely accessed Jane Smith.
+2026-05-23 17:59:52,245 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Alice Brown'. Reason: ALERT: RBAC Violation (Billing attempted to view Clinical data)
+2026-05-23 18:00:30,789 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:00:32,739 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:00:38,563 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:00:55,717 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:01:01,352 - INFO - User bill_guy successfully authenticated.
+2026-05-23 18:01:21,760 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:01:41,016 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Jane Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:01:45,280 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:01:48,646 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:01:54,887 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:01:59,195 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Shiva'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:02:08,929 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Jane Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:02:15,462 - WARNING - SECURITY ALERT: User 'bill_guy' triggered an alert accessing 'Smith'. Reason: ALERT: Excessive Record Access (Possible Data Theft/Scraping)
+2026-05-23 18:03:15,070 - INFO - User bill_guy successfully authenticated.
+2026-05-23 20:47:11,875 - INFO - User admin successfully authenticated.
+2026-05-23 21:02:32,277 - INFO - User admin successfully authenticated.
+2026-05-23 21:15:44,131 - INFO - SYSTEM NOTIFICATION: Auto-provisioned account for SHIVA. Username: shiva10.

@@ -1,0 +1,73 @@
+/* static/css/style.css */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0a0e17; /* Deep black-blue background */
+    color: #e2e8f0;
+}
+
+/* Glassmorphism/Dark Cards */
+.card {
+    background-color: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.card-header {
+    background-color: #1f2937 !important;
+    border-bottom: 1px solid #374151;
+    font-weight: 600;
+}
+
+/* Input Fields */
+.form-control {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    color: #f8fafc;
+}
+
+.form-control:focus {
+    background-color: #0f172a;
+    color: #f8fafc;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+}
+
+/* Patient List Hover Effects */
+.list-group-item {
+    background-color: #111827;
+    border-color: #1f2937;
+    color: #cbd5e1;
+    transition: all 0.2s ease-in-out;
+}
+
+.list-group-item:hover {
+    background-color: #1e293b;
+    color: #38bdf8; /* Neon blue hover */
+    transform: translateX(5px); /* Slide slightly right on hover */
+}
+
+/* Dashboard Table */
+.table {
+    color: #cbd5e1;
+}
+
+.table-dark {
+    background-color: #0f172a;
+}
+
+/* Logo styling */
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #38bdf8 !important;
+}
+
+.brand-logo svg {
+    fill: #38bdf8;
+    height: 28px;
+    width: 28px;
+}

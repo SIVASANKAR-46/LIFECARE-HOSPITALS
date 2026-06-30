@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LIFECARE EHR Platform{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc; 
+            color: #1e293b; 
+            position: relative; 
+            min-height: 100vh; 
+            overflow-x: hidden; 
+            overflow-y: auto; 
+            padding: 3rem 0; 
+            font-size: 0.98rem; 
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 🖥️ HIGH-RESOLUTION CONTAINER CONTAINER CONFIGURATION */
+        .container, .container-fluid {
+            max-width: 1440px !important;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 2rem !important;
+            padding-right: 2rem !important;
+        }
+
+        /* 📈 FLUID HEADINGS */
+        h1, .display-4 { font-size: calc(2.2rem + 1.2vw) !important; font-weight: 800 !important; color: #0f172a !important; letter-spacing: -1.5px; line-height: 1.1; }
+        h2 { font-size: calc(1.6rem + 0.6vw) !important; font-weight: 700 !important; color: #0f172a !important; letter-spacing: -0.8px; }
+        h3 { font-size: 1.95rem !important; font-weight: 700 !important; color: #0f172a !important; }
+        h4 { font-size: 1.6rem !important; font-weight: 700 !important; color: #0f172a !important; }
+        h5 { font-size: 1.35rem !important; font-weight: 600 !important; color: #0f172a !important; }
+
+        /* 🌐 BACKGROUND CONTROLLERS MATRIX */
+        .bg-grid { 
+            position: fixed; 
+            top: 0; left: 0; width: 100%; height: 100%; 
+            background-image: 
+                linear-gradient(rgba(14, 165, 233, 0.02) 1px, transparent 1px), 
+                linear-gradient(90deg, rgba(14, 165, 233, 0.02) 1px, transparent 1px); 
+            background-size: 35px 35px; 
+            z-index: -3; 
+        }
+
+        .bg-transparent-logo {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;  
+            height: 80vh;
+            z-index: -2;
+            opacity: 0.05; 
+            pointer-events: none; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bg-vignette {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, transparent 30%, #ffffff 85%);
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        /* 📋 GLASSMORPHIC SURFACE LAYER CARDS */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(148, 163, 184, 0.12);
+            backdrop-filter: blur(20px);
+            color: #1e293b;
+        }
+
+        .text-muted { color: #64748b !important; }
+        
+        .form-control, .form-select { 
+            font-size: 0.98rem !important; 
+            padding: 0.85rem 12px !important; 
+            background-color: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #0f172a !important; 
+            border-radius: 12px;
+        }
+        .form-control:focus, .form-select:focus { 
+            border-color: #0284c7 !important; 
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.12) !important; 
+        }
+        
+        .btn { font-size: 0.98rem !important; font-weight: 600 !important; border-radius: 12px; padding: 12px 24px; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(148, 163, 184, 0.15); }
+        
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+    <div class="bg-grid"></div>
+    
+    <div class="bg-transparent-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%">
+            <path d="M1 12h4l2-7 4 14 3-9 2 4h7" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <div class="bg-vignette"></div>
+
+    <div class="container pb-5 pt-3">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

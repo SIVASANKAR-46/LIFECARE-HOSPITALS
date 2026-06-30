@@ -1,0 +1,381 @@
+{% extends "base.html" %}
+
+{% block title %}LIFECARE Super-Specialty Medical Center | Institutional Care Portal{% endblock %}
+
+{% block extra_css %}
+/* ✨ MINIMALIST TOP DIAL BANNER TICKER */
+.top-booking-announcement-bar {
+    background: linear-gradient(90deg, #fff3cd 0%, #fef08a 100%);
+    border: 1px solid #fef08a;
+    border-radius: 16px;
+    padding: 14px 24px;
+    margin-bottom: 35px;
+    box-shadow: 0 4px 12px -2px rgba(234, 179, 8, 0.1);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #854d0e;
+}
+.interactive-dial-anchor {
+    color: #0284c7 !important;
+    text-decoration: none !important;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(2, 132, 199, 0.03);
+    border: 1px solid rgba(2, 132, 199, 0.1);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.interactive-dial-anchor:hover {
+    color: #2563eb !important;
+    background: rgba(2, 132, 199, 0.08);
+    border-color: #0284c7;
+    transform: translateY(-1px);
+}
+.booking-hotline-link {
+    color: #854d0e !important;
+    text-decoration: underline !important;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    margin-left: 6px;
+}
+.booking-hotline-link:hover {
+    color: #0284c7 !important;
+}
+
+/* 📋 STRUCTURAL SIDEBAR AND PATIENT LEDGER SECTIONS */
+.left-stacked-column {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 20px 45px -15px rgba(148, 163, 184, 0.12);
+}
+
+.vertical-nav-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vertical-nav-link {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    color: #475569 !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+
+.vertical-nav-link:hover {
+    background: linear-gradient(90deg, rgba(2, 132, 199, 0.05) 0%, rgba(16, 185, 129, 0.02) 100%);
+    border-color: #0284c7;
+    color: #0284c7 !important;
+    transform: translateX(6px);
+}
+
+.quick-action-pill {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none !important;
+    display: block;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.quick-action-pill:hover {
+    transform: translateY(-5px);
+    border-color: #10b981;
+    box-shadow: 0 20px 40px rgba(16, 185, 129, 0.08);
+}
+
+.section-block-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    padding: 40px;
+    margin-bottom: 35px;
+    box-shadow: 0 10px 30px -10px rgba(148, 163, 184, 0.08);
+}
+
+.department-grid-pill {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    transition: all 0.2s ease;
+}
+.department-grid-pill:hover {
+    background: #ffffff;
+    border-color: #0284c7;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(2, 132, 199, 0.05);
+}
+
+.home-logo-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.home-logo-btn:hover {
+    border-color: #0284c7;
+    background: rgba(2, 132, 199, 0.02);
+    transform: scale(1.05);
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.15); }
+    50% { transform: scale(1.02); box-shadow: 0 0 15px 3px rgba(2, 132, 199, 0.1); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.15); }
+}
+.animated-logo-box {
+    background: rgba(2, 132, 199, 0.04); 
+    border: 2px solid rgba(2, 132, 199, 0.12); 
+    border-radius: 16px; 
+    display: inline-flex;
+    padding: 12px;
+    animation: pulseGlow 4s infinite ease-in-out;
+}
+
+/* 🧪 PREMIUM INDUSTRIAL MODAL LAYER CONFIGURATION */
+.custom-modal-content {
+    border-radius: 24px !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.18) !important;
+    background: #ffffff !important;
+}
+.modal-header-accent {
+    border-bottom: 1px solid #f1f5f9;
+    padding: 24px 30px !important;
+}
+.modal-body-accent {
+    padding: 30px !important;
+}
+.modal-real-input {
+    background-color: #ffffff !important;
+    border: 2px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    font-size: 1.15rem !important;
+    font-family: 'Consolas', monospace;
+    font-weight: 700 !important;
+    letter-spacing: 2px;
+}
+.modal-real-input:focus {
+    border-color: #0284c7 !important;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15) !important;
+}
+.modal-real-input::placeholder {
+    color: #64748b !important;
+    opacity: 0.40 !important;
+    font-size: 0.92rem !important;
+    font-weight: 400 !important;
+    letter-spacing: 1px !important;
+}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-2">
+
+    <div class="row animate__animated animate__fadeInDown">
+        <div class="col-12">
+            <div class="top-booking-announcement-bar d-flex align-items-center justify-content-center gap-2 shadow-none">
+                <a href="tel:040-44885000" class="interactive-dial-anchor" title="Launch Phone Dialer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
+                    </svg>
+                    Dial 040-44885000
+                </a>
+                <span>or</span>
+                <a href="{{ url_for('main.book_appointment') }}" class="booking-hotline-link">
+                    Press Here to Book an Appointment ➔
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5 text-start align-items-center">
+        <div class="col-12 d-flex justify-content-between align-items-center border-bottom pb-4 border-slate-200">
+            <div class="d-flex align-items-center gap-4">
+                <div class="animated-logo-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="46" height="46">
+                        <path d="M1 12h4l2-7 4 14 3-9 2 4h7" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="13.5" cy="4.5" r="1.8" fill="#10b981"/>
+                    </svg>
+                </div>
+                <div>
+                    <span style="letter-spacing: 0.5px; font-size: 2.5rem; line-height: 1; display: block;">
+                        <span style="color: #0284c7; font-weight: 800;">LIFE</span><span style="color: #10b981; font-weight: 800;">CARE</span>
+                    </span>
+                    <span class="fw-bold text-uppercase tracking-wider d-block mt-1" style="font-size: 0.85rem; letter-spacing: 5px; color: #64748b !important;">Hospitals</span>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <a href="/" class="home-logo-btn" title="Return Home">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#0284c7" viewBox="0 0 16 16">
+                        <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z"/>
+                    </svg>
+                </a>
+                <a href="{{ url_for('main.login') }}" class="btn btn-primary shadow-sm" style="background: linear-gradient(90deg, #0284c7, #2563eb); border: none;">
+                    🔐 Staff Gateway
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-lg-4 text-start">
+            <div class="left-stacked-column mb-4">
+                <div class="mb-5">
+                    <label class="text-muted small fw-bold text-uppercase tracking-wider d-block mb-3" style="letter-spacing: 0.5px;">Institutional Quick Navigation</label>
+                    <div class="vertical-nav-stack">
+                        <a href="#about-us" class="vertical-nav-link"><span>ℹ️ About Our Healthcare System</span></a>
+                        <a href="#departments" class="vertical-nav-link"><span>🏢 Medical Departments & Institutes</span></a>
+                        <a href="#procedures" class="vertical-nav-link"><span>🔬 Specialized Surgical Procedures</span></a>
+                        <a href="#international" class="vertical-nav-link"><span>🌐 International Patient Desk</span></a>
+                        <a href="#lab-services" class="vertical-nav-link"><span>🧪 Lab Services & Diagnostics</span></a>
+                        <a href="#contact-us" class="vertical-nav-link"><span>📞 Emergency & Contact Vectors</span></a>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-muted small fw-bold text-uppercase tracking-wider d-block mb-3" style="letter-spacing: 0.5px;">Secure Online Lab Services</label>
+                    <div class="p-4 rounded-4" style="background: linear-gradient(135deg, rgba(2,132,199,0.06) 0%, rgba(16,185,129,0.04) 100%); border: 1px dashed rgba(2,132,199,0.2);">
+                        <h5 class="fw-bold text-dark mb-2" style="font-size:1.1rem !important;">💾 Instant Lab Report Retrieval</h5>
+                        <p class="text-muted small mb-3 lh-base">Access protected clinical diagnostics records instantly via secure tracking barcode loops.</p>
+                        <button class="btn btn-sm btn-primary w-100 fw-bold shadow-sm" style="background:#0284c7; border:none;" data-bs-toggle="modal" data-bs-target="#labReportModal">
+                            📑 Stream Online Lab Reports
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8 text-start">
+            <div class="pb-5 mb-4 border-bottom border-slate-100">
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-20 px-3 py-2 text-uppercase mb-4 fw-bold" style="font-size: 0.8rem;">
+                    ✨ Setting New Benchmarks in Global Quaternary Medicine
+                </span>
+                <h1 class="mb-4">Human Touch.<br><span style="color: #0284c7;">Next-Gen Clinical Excellence.</span></h1>
+                <p class="text-secondary fs-5 lh-base mb-4" style="max-width: 780px;">
+                    Welcome to LIFECARE, an integrated health ecosystem engineered for deep multi-disciplinary clinical interventions. We combine world-renowned medical directors with highly secure, encrypted Electronic Health Record infrastructure maps.
+                </p>
+                
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6 col-xl-4">
+                        <a href="{{ url_for('main.book_appointment') }}" class="quick-action-pill p-4 h-100">
+                            <div class="fs-1 mb-2">🗓️</div>
+                            <h4 class="mb-2" style="font-size:1.25rem !important;">Schedule Consultation</h4>
+                            <p class="text-muted small mb-0">Direct real-time outpatient routing to specialist desks.</p>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-xl-4">
+                        <div class="quick-action-pill p-4 h-100">
+                            <div class="fs-1 mb-2">🚨</div>
+                            <h4 class="text-danger mb-2" style="font-size:1.25rem !important;">Trauma & Emergency</h4>
+                            <p class="text-muted small mb-0">Triage center operations ready 24/7/365: <b class="text-danger">ext. 9999</b></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="about-us" class="section-block-card">
+                <h3 class="mb-3 text-dark">ℹ️ About Our Healthcare Institution</h3>
+                <p class="text-secondary mb-3">"LifeCare Medical Center represents the pinnacle of modern healthcare architecture, merging decades of clinical excellence with next-generation biomedical technology. Our integrated network operates on a unified, hyper-secure electronic health framework, ensuring that every patient benefits from collective institutional intelligence, stringent safety protocols, and a relentless commitment to elevating global health standards."</p>
+            </div>
+
+            <div id="departments" class="section-block-card">
+                <h3 class="mb-2 text-dark">🏢 Clinical Departments & Specialized Institutes</h3>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="department-grid-pill">
+                            <h5 class="text-primary mb-2">🫀 Institute of Cardiac Sciences</h5>
+                            <p class="text-muted small mb-0">Interventional cardiology, bypass surgeries, and complex monitoring arrays.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="department-grid-pill">
+                            <h5 class="text-purple mb-2" style="color: #8b5cf6;">🧠 Institute of Neurosciences</h5>
+                            <p class="text-muted small mb-0">Stereotactic neurosurgery, neuro-critical trauma units, and advanced therapeutics loops.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="procedures" class="section-block-card">
+                <div class="row g-4">
+                    <div class="col-md-6 border-end border-slate-100 pe-md-4">
+                        <h4 class="mb-3 text-dark">🔬 Advanced Surgical Procedures</h4>
+                        <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+                            <li>🔹 <b>DaVinci Robotic Assembly:</b> Minimally invasive resections with zero tremor parameters.</li>
+                        </ul>
+                    </div>
+                    <div id="international" class="col-md-6 ps-md-4">
+                        <h4 class="mb-3" style="color: #0369a1;">🌐 International Patient Desk</h4>
+                        <p class="text-secondary small mb-3">LIFECARE provides specialized concierge care processing paths for overseas citizens.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lab-services" class="section-block-card" style="border-left: 5px solid #0284c7;">
+                <h3 class="mb-2 text-dark">🧪 Laboratory Services & Diagnostics Infrastructure</h3>
+                <p class="text-secondary mb-3">Our laboratory operations are fully accredited under national standards.</p>
+            </div>
+
+            <div id="contact-us" class="section-block-card bg-light border-0" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #ffffff !important;">
+                <h3 class="mb-3 text-white">📞 Reach Our Medical Command Center</h3>
+                <div class="row g-3 text-start small">
+                    <div class="col-md-4">
+                        <div class="text-white-50 text-uppercase tracking-wider font-monospace" style="font-size:0.75rem;">Central EPABX Desk</div>
+                        <div class="fw-bold text-info fs-6">+91 866 2488999</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="labReportModal" tabindex="-1" aria-labelledby="labReportModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content custom-modal-content">
+            <div class="modal-header modal-header-accent d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="p-2 rounded-3 d-inline-flex" style="background: rgba(2, 132, 199, 0.08);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="#0284c7" viewBox="0 0 16 16">
+                            <path d="M5.338 1.59a.5.5 0 0 1 .5-.1l.011.004 3.99 1.45a.5.5 0 0 1 .326.468v3.136c0 2.895-1.95 5.566-4.662 6.425a.5.5 0 0 1-.306 0C2.51 12.114.56 9.443.56 6.548V3.412a.5.5 0 0 1 .325-.468l3.99-1.45a.5.5 0 0 1 .463.096zM8 3.09 4.5 1.82v4.728c0 2.257 1.48 4.337 3.5 5.09V3.09z"/>
+                        </svg>
+                    </div>
+                    <h5 class="modal-title fw-bold mb-0" id="labReportModalLabel" style="color:#0f172a; font-size:1.2rem;">LIFECARE REPORT SECURITY TERMINAL</h5>
+                </div>
+                <button type="button" class="btn-close shadow-none border-0" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body modal-body-accent text-start">
+                <p class="text-muted small mb-4 lh-base">Input your secure 12-digit reference number to pull active clinical lab records.</p>
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-uppercase tracking-wider text-secondary mb-2">Barcode Transaction Reference Key</label>
+                    <input type="text" class="form-control modal-real-input shadow-none text-center" maxlength="12" placeholder="e.g. LC-9988-7766" required>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="button" class="btn btn-primary fw-bold text-white shadow-sm" style="background:#0284c7; border:none; padding:12px;" onclick="alert('Verification loop initiated: Secure data pipeline streaming records.')" data-bs-dismiss="modal">⚡ Stream Real-Time Diagnostic JSON/PDF</button>
+                    <button type="button" class="btn btn-outline-secondary border-slate-200 text-muted" style="padding:10px;" data-bs-dismiss="modal">Close Utility</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

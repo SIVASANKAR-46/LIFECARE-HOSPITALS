@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Staff Gateway | LifeCare Medical Center{% endblock %}
+
+{% block extra_css %}
+.split-container {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(148, 163, 184, 0.25);
+}
+
+.hospital-branding-side {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo-glow-ring {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.real-world-input {
+    font-size: 1.05rem !important;
+}
+
+.brand-home-link {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.brand-home-link:hover {
+    transform: scale(1.02);
+    opacity: 0.85;
+}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center mt-4 animate__animated animate__fadeIn">
+    <div class="col-xl-10 col-lg-11">
+        <div class="row g-0 split-container">
+            
+            <div class="col-md-5 p-5 hospital-branding-side d-none d-md-flex">
+                <div>
+                    <a href="{{ url_for('main.index') }}" class="text-decoration-none brand-home-link d-inline-block" title="Return to Public Homepage">
+                        <div class="logo-glow-ring mb-4">
+                            <svg viewBox="0 0 24 24" fill="#38bdf8" width="32" height="32">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 .5c3.67 0 6.74 2.58 7.37 6H17c-.55 0-1 .45-1 1v1h-2v-2c0-.55-.45-1-1-1h-1V5.5c0-.55-.45-1-1-1s-1 .45-1 1V7H9c-.55 0-1 .45-1 1v3H6v-1c0-.55-.45-1-1-1H3.63c.63-3.42 3.7-6 7.37-6zm-9.37 8H6c.55 0 1-.45 1-1v-1h2v2c0 .55.45 1 1 1h1v2.5c0 .55.45 1 1 1s1-.45 1-1V17h2c.55 0 1-.45 1-1v-3h2v1c0 .55.45 1 1 1h1.37c-.63 3.42-3.7 6-7.37 6s-6.74-2.58-7.37-6z"/>
+                            </svg>
+                        </div>
+                        <h2 class="text-white fw-bold mb-1" style="font-size: 1.8rem !important;">LIFE CARE</h2>
+                    </a>
+                    
+                    <h5 class="text-info fw-light mb-4 mt-2" style="letter-spacing: 1.5px; font-size: 0.95rem !important;">Clinical Information Grid</h5>
+                    <p class="text-white-50 small lh-lg fs-6">
+                        Welcome to the LifeCare institutional records node. Authenticate your structural identity credentials to unmask target patient clinical tracking directories.
+                    </p>
+                </div>
+                
+                <div class="border-top border-secondary border-opacity-30 pt-4">
+                    <div class="text-white-50 small mb-1 fs-6">📞 System IT Assistance: <b>ext. 4405</b></div>
+                    <div class="text-white-50 small fs-6">🔒 Encryption Core: <b class="text-success">SSL/TLS Active</b></div>
+                </div>
+            </div>
+
+            <div class="col-md-7 p-5 bg-white">
+                <div class="mb-4">
+                    <h3 class="fw-bold mb-1" style="font-size: 1.6rem !important;">STAFF AUTHENTICATION</h3>
+                    <p class="text-secondary small">Authorized professional data processing entry point.</p>
+                </div>
+
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-uppercase tracking-wider" style="color: #475569; font-size: 0.85rem;">Staff Account User ID</label>
+                        <input type="text" name="username" class="form-control real-world-input" required placeholder="e.g. kowshik">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label small fw-bold text-uppercase tracking-wider mb-0" style="color: #475569; font-size: 0.85rem;">Security Password</label>
+                            <a href="{{ url_for('main.forgot_password') }}" class="text-primary small text-decoration-none fw-bold">Forgot Password?</a>
+                        </div>
+                        <div class="input-group">
+                            <input type="password" name="password" id="loginPassword" class="form-control real-world-input" required placeholder="••••••••">
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">👁️</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 btn-lg text-white mb-4 shadow-sm" style="background: linear-gradient(90deg, #0284c7, #2563eb); border: none;">
+                        Authorize Terminal Log-In
+                    </button>
+                </form>
+                
+                <div class="text-center">
+                    <a href="{{ url_for('main.request_access') }}" class="text-primary small text-decoration-none fw-bold fs-6">
+                        New Organization Employee? <span class="text-decoration-underline">Submit Authorization Request</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('togglePassword').addEventListener('click', function () {
+        const passwordInput = document.getElementById('loginPassword');
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        this.textContent = type === 'password' ? '👁️' : '🙈';
+    });
+</script>
+{% endblock %}

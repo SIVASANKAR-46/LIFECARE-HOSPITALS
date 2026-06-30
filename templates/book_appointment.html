@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule Consultation | LIFECARE Super-Specialty{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center animate__animated animate__fadeIn" style="min-height: 80vh;">
+    <div class="col-md-8 col-lg-6">
+        
+        <div class="mb-4 text-start">
+            <a href="/" class="text-primary text-decoration-none fw-bold small">◀ Return to Home Portal</a>
+        </div>
+
+        <div class="glass-card p-5 shadow-lg bg-white border border-slate-200">
+            
+            <div class="text-center mb-4">
+                <div class="p-3 d-inline-flex mb-2" style="background: rgba(2, 132, 199, 0.05); border-radius: 50%;">
+                    <span style="font-size: 2rem;">🗓️</span>
+                </div>
+                <h2 class="fw-bold mb-1" style="color: #0f172a;">Outpatient Care Registration</h2>
+                <p class="text-muted small">Input patient metrics down the ledger loop to reserve a consultant queue slot.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('main.book_appointment') }}">
+                <div class="row g-3">
+                    
+                    <div class="col-12 text-start">
+                        <label class="form-label small fw-bold text-uppercase tracking-wider text-secondary">Patient Full Legal Name</label>
+                        <input type="text" class="form-control" name="patient_name" placeholder="e.g. Siva Sankar" required>
+                    </div>
+
+                    <div class="col-md-6 text-start">
+                        <label class="form-label small fw-bold text-uppercase tracking-wider text-secondary">Mobile Number</label>
+                        <input type="tel" class="form-control" name="mobile_number" placeholder="e.g. +91 94901 23456" required>
+                    </div>
+                    <div class="col-md-6 text-start">
+                        <label class="form-label small fw-bold text-uppercase tracking-wider text-secondary">Email Address</label>
+                        <input type="email" class="form-control" name="email" placeholder="name@domain.com" required>
+                    </div>
+
+                    <div class="col-md-6 text-start">
+                        <label class="form-label small fw-bold text-uppercase tracking-wider text-secondary">Hospital Unit Location</label>
+                        <select class="form-select" name="location" required>
+                            <option value="" disabled selected>Choose Nearest Unit Location</option>
+                            <option value="Vijayawada Campus">Vijayawada (NH-16 Main Clinical Zone)</option>
+                            <option value="Guntur Tech City Node">Guntur (Quaternary Care Hub)</option>
+                            <option value="Nellore Trauma Center">Nellore (Accident & Emergency Base)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 text-start">
+                        <label class="form-label small fw-bold text-uppercase tracking-wider text-secondary">Specialty Clinical Lines</label>
+                        <select class="form-select" name="specialty_doctor" required>
+                            <option value="" disabled selected>Select Medical Specialty</option>
+                            <option value="Dr. A. Srinivas (Cardiac Sciences)">Cardiac Sciences (Cardiology / Bypass)</option>
+                            <option value="Dr. P. Suresh (Neurosciences)">Neurosciences (Brain & Spine Surgery)</option>
+                            <option value="Dr. K. Raghavan (Orthopaedics)">Orthopaedics (Robotic Knee Arthroplasty)</option>
+                            <option value="Dr. M. Lakshmi (Gastroenterology)">Gastroenterology (Hepatology Operations)</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 text-start">
+                        <label class="form-label small fw-bold text-uppercase tracking-wider text-secondary">Target Appointment Calendar Date</label>
+                        <input type="date" class="form-control" name="appointment_date" required>
+                    </div>
+
+                    <div class="col-12 text-start">
+                        <label class="form-label small fw-bold text-uppercase tracking-wider text-secondary">Chief Complaints / Reason for Consultation</label>
+                        <textarea class="form-control" name="reason" rows="3" placeholder="Describe clinical symptoms clearly..." required style="border-radius:12px;"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary fw-bold text-white py-2.5 shadow-sm" style="background: linear-gradient(90deg, #0284c7, #2563eb); border: none;">
+                        ⚡ Confirm and Transmit Booking Parameters
+                    </button>
+                    <a href="/" class="btn btn-outline-secondary btn-sm text-secondary py-2">Cancel Entry</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Request Access | AuraCare EHR{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 75vh;">
+    <div class="col-md-6 col-lg-5">
+        <div class="glass-card p-4 shadow-lg animate__animated animate__fadeIn" style="background: #ffffff; border: 1px solid #e2e8f0;">
+            
+            <div class="text-center mb-4">
+                <div class="fs-1 mb-2">📋</div>
+                <h3 class="fw-bold mb-1" style="color: #0f172a;">Employee Registration</h3>
+                <p class="text-secondary small">Submit clearance registration parameters to the network pool.</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('main.request_access') }}">
+                <div class="mb-3">
+                    <label for="employee_name" class="form-label small fw-bold text-uppercase tracking-wider" style="color: #475569;">Full Legal Name</label>
+                    <input type="text" class="form-control" id="employee_name" name="employee_name" placeholder="e.g. Siva Sankar" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="hr_id" class="form-label small fw-bold text-uppercase tracking-wider" style="color: #475569;">Designated Notification Email</label>
+                    <input type="email" class="form-control" id="hr_id" name="hr_id" placeholder="name@domain.com" required>
+                </div>
+
+                <div class="mb-4">
+                    <label for="role_requested" class="form-label small fw-bold text-uppercase tracking-wider" style="color: #475569;">Requested Operational Role Tier</label>
+                    <select class="form-select" id="role_requested" name="role_requested" required style="background-color: #ffffff; color: #0f172a;">
+                        <option value="Doctor">Doctor (Clinical Clearance Link)</option>
+                        <option value="Nurse">Professional Nurse (Clinical Care Clearance)</option>
+                        <option value="Billing">Billing Clerk (Financial Matrix Split Only)</option>
+                        <option value="Receptionist">Receptionist Front Desk (Intake Admissions)</option>
+                    </select>
+                </div>
+
+                <div class="d-grid gap-2 mb-3">
+                    <button type="submit" class="btn btn-primary fw-semibold py-2" style="background: linear-gradient(90deg, #0284c7, #2563eb); border:none; color:white;">
+                        Submit Clearance Registration
+                    </button>
+                    <a href="{{ url_for('main.login') }}" class="btn btn-outline-secondary btn-sm px-3 text-secondary">
+                        ◀ Cancel and Return
+                    </a>
+                </div>
+            </form>
+
+            <div class="p-3 mt-4" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+                <p class="text-muted mb-0 text-center" style="font-size: 0.76rem; line-height: 1.5;">
+                    💡 <strong>Notice:</strong> Administration verifications run systematically. Approved access keys will stream automatically into your email notification boxes.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

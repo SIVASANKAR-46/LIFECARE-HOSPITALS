@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-dark shadow" style="background-color: #05070a;">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand brand-logo" href="#">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 3H5C3.895 3 3 3.895 3 5V19C3 20.105 3.895 21 5 21H19C20.105 21 21 20.105 21 19V5C21 3.895 20.105 3 19 3ZM16 13H13V16H11V13H8V11H11V8H13V11H16V13Z"/>
+                </svg>
+                SecureCare EHR
+            </a>
+            <span class="text-light">
+                <span class="text-muted me-2">Session:</span> <b>{{ username }} ({{ role }})</b> 
+                <a href="/logout" class="btn btn-sm btn-outline-danger ms-3">Logout</a>
+            </span>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} shadow-sm">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="row g-4">
+            <!-- Left Column: Patient List & Forms -->
+            <div class="col-md-4">
+                <h5 class="mb-3 text-info fw-bold">Active Patients</h5>
+                <div class="list-group shadow-sm">
+                    {% for p in patients %}
+                        <a href="{{ url_for('main.view_patient', patient_id=p.id) }}" 
+                           class="list-group-item list-group-item-action d-flex justify-content-between align-items-center p-3">
+                            {{ p.name }}
+                            <span class="badge bg-primary rounded-pill">{{ p.record_type }}</span>
+                        </a>
+                    {% endfor %}
+                </div>
+
+                <!-- RBAC: Show Form Based on Role -->
+                {% if role == 'Billing' %}
+                <div class="card shadow-sm mt-4 border-warning">
+                    <div class="card-header bg-warning text-dark fw-bold">
+                        💰 Add Financial Record
+                    </div>
+                    <div class="card-body" style="background-color: #0f172a;">
+                        <form action="/add_bill" method="POST">
+                            <div class="mb-3">
+                                <input type="text" name="patient_name" class="form-control" placeholder="Patient Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea name="data_details" class="form-control" rows="2" placeholder="Amount & Details" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-warning w-100 fw-bold">Submit Bill</button>
+                        </form>
+                    </div>
+                </div>
+                
+                {% elif role == 'Doctor' or role == 'Nurse' %}
+                <div class="card shadow-sm mt-4 border-info">
+                    <div class="card-header bg-info text-dark fw-bold">
+                        🩺 Add Clinical Record
+                    </div>
+                    <div class="card-body" style="background-color: #0f172a;">
+                        <form action="/add_clinical" method="POST">
+                            <div class="mb-3">
+                                <input type="text" name="patient_name" class="form-control" placeholder="Patient Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea name="data_details" class="form-control" rows="2" placeholder="Vitals, Diagnosis, Notes..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-info w-100 fw-bold">Save Medical Record</button>
+                        </form>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <div class="alert alert-warning mt-4 small border-warning" style="background-color: transparent;">
+                    ⚠️ <b>To trigger Speed Alert:</b> Click names 4 times rapidly!
+                </div>
+            </div>
+
+            <!-- Right Column: Record Viewer -->
+            <div class="col-md-8">
+                {% if current_patient %}
+                <div class="card shadow">
+                    <div class="card-header d-flex justify-content-between align-items-center p-3">
+                        <span class="fw-bold">Record Details: {{ current_patient.name }}</span>
+                        <span class="badge bg-secondary">{{ current_patient.record_type }} File</span>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="fs-5 text-light" style="line-height: 1.6;">{{ record_data }}</p>
+                    </div>
+                </div>
+                {% else %}
+                <div class="card card-body text-center p-5" style="border: 1px dashed #334155;">
+                    <p class="text-muted mb-0 fs-5">Select a patient from the list to view their secure record.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

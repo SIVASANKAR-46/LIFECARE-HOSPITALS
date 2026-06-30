@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Incoming Triage | Front-Desk Console{% endblock %}
+
+{% block content %}
+<div class="container my-5 animate__animated animate__fadeIn">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <div>
+            <h2 class="fw-bold text-dark mb-0">📥 Web Booking Triage Queue</h2>
+            <p class="text-muted small">Cross-reference provider availability and route to departments.</p>
+        </div>
+        <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary">← Back to Home</a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} rounded-3 shadow-sm border-0">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="bg-white rounded-4 shadow-sm border p-4">
+        {% if bookings %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light text-secondary small text-uppercase">
+                    <tr>
+                        <th>Patient Name & Contact</th>
+                        <th>Target Department</th>
+                        <th>Preferred Date</th>
+                        <th>Chief Complaint</th>
+                        <th class="text-end">Triage Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>
+                            <strong class="text-dark d-block">{{ booking.patient_name }}</strong>
+                            <span class="small text-muted font-monospace">{{ booking.mobile_number }}<br>{{ booking.email }}</span>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">
+                                {{ booking.specialty_doctor }}
+                            </span>
+                        </td>
+                        <td class="fw-bold text-dark">{{ booking.appointment_date }}</td>
+                        <td class="small text-secondary" style="max-width: 250px;">{{ booking.reason }}</td>
+                        <td class="text-end">
+                            <div class="d-flex gap-2 justify-content-end">
+                                
+                                <form method="POST" action="{{ url_for('main.approve_appointment', booking_id=booking.id) }}">
+                                    <button type="submit" class="btn btn-sm btn-success fw-bold px-3 shadow-sm rounded-pill">
+                                        ✓ Approve & Route
+                                    </button>
+                                </form>
+
+                                <button type="button" class="btn btn-sm btn-outline-danger fw-bold px-3 shadow-sm rounded-pill" data-bs-toggle="modal" data-bs-target="#cancelModal{{ booking.id }}">
+                                    ✕ Cancel
+                                </button>
+                            </div>
+
+                            <div class="modal fade text-start" id="cancelModal{{ booking.id }}" tabindex="-1">
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content border-0 shadow-lg rounded-4">
+                                        <div class="modal-header bg-danger text-white border-0 rounded-top-4">
+                                            <h5 class="modal-title fw-bold">Cancel Appointment</h5>
+                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        
+                                        <form method="POST" action="{{ url_for('main.cancel_appointment', booking_id=booking.id) }}">
+                                            <div class="modal-body p-4">
+                                                <p class="small text-muted mb-3">You are rejecting the appointment for <strong>{{ booking.patient_name }}</strong>. Please provide a reason to be dispatched to the patient via email.</p>
+                                                <div class="mb-3">
+                                                    <label class="form-label fw-bold small text-uppercase text-danger">Cancellation Reason</label>
+                                                    <textarea name="cancel_reason" class="form-control" rows="3" required placeholder="e.g., The specialist is unavailable. Please rebook for next week."></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer border-0 bg-light rounded-bottom-4">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Go Back</button>
+                                                <button type="submit" class="btn btn-danger fw-bold">Dispatch Cancellation Email</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <h4 class="fw-bold">Queue is Empty</h4>
+            <p>No incoming web bookings require triage at this time.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
